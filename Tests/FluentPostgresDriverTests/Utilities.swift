@@ -87,10 +87,11 @@ func withDbs(_ driver: TestDriver, _ closure: @escaping @Sendable (_ dbs: Databa
 extension DatabaseConfigurationFactory {
     static func testPostgres(
         subconfig: String,
+        pipelineDepth: Int = env("POSTGRES_TEST_PIPELINE_DEPTH").flatMap(Int.init) ?? 1,
         encodingContext: PostgresEncodingContext<some PostgresJSONEncoder> = .default,
         decodingContext: PostgresDecodingContext<some PostgresJSONDecoder> = .default
     ) -> Self {
-        let baseSubconfig = SQLPostgresConfiguration(
+        var baseSubconfig = SQLPostgresConfiguration(
             hostname: env("POSTGRES_HOSTNAME_\(subconfig)") ?? env("POSTGRES_HOSTNAME_A") ?? env("POSTGRES_HOSTNAME") ?? "localhost",
             port:    (env("POSTGRES_PORT_\(subconfig)")     ?? env("POSTGRES_PORT_A")     ?? env("POSTGRES_PORT")).flatMap(Int.init) ?? SQLPostgresConfiguration.ianaPortNumber,
             username: env("POSTGRES_USER_\(subconfig)")     ?? env("POSTGRES_USER_A")     ?? env("POSTGRES_USER") ?? "test_username",
@@ -99,6 +100,7 @@ extension DatabaseConfigurationFactory {
             tls: try! .prefer(.init(configuration: .makeClientConfiguration()))
         )
 
+        baseSubconfig.coreConfiguration.options.maximumPipelineDepth = pipelineDepth
         return .postgres(
             configuration: baseSubconfig,
             connectionPoolTimeout: .seconds(30),
