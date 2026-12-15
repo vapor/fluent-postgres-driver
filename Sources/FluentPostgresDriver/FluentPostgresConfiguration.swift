@@ -366,7 +366,7 @@ struct FluentPostgresConfiguration<E: PostgresJSONEncoder, D: PostgresJSONDecode
 
     func makeDriver(for databases: Databases) -> any DatabaseDriver {
         let connectionSource = PostgresConnectionSource(sqlConfiguration: self.configuration)
-        let elgPool = EventLoopGroupConnectionPool(
+        let elgPool = PostgresConnectionPool(
             source: connectionSource,
             maxConnectionsPerEventLoop: self.maxConnectionsPerEventLoop,
             requestTimeout: self.connectionPoolTimeout,

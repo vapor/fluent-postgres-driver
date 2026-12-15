@@ -14,9 +14,9 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/vapor/fluent-kit.git", from: "1.52.2"),
-        .package(url: "https://github.com/vapor/postgres-kit.git", from: "2.17.0"),
+        .package(url: "https://github.com/in2core/postgres-kit.git", revision: "dafe1aa5dda525b5beb11ba14c519778fd345211"),
         .package(url: "https://github.com/vapor/async-kit.git", from: "1.21.0"),
-        .package(url: "https://github.com/vapor/postgres-nio.git", from: "1.33.1"),
+        .package(url: "https://github.com/in2core/postgres-nio.git", revision: "3fa378323aaa51e2e19485984a4f3f7f518a1dc0"),
         .package(url: "https://github.com/swift-server/swift-service-lifecycle.git", from: "2.12.0"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.14.0"),
     ],
